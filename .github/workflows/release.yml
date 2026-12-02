@@ -56,7 +56,6 @@ jobs:
         env:
           CIBW_ARCHS: "${{ matrix.arch }}"
           CIBW_BUILD: "cp311-${{ matrix.platform }}*"
-          CIBW_ENVIRONMENT: "CMAKE_GENERATOR=Ninja"
 
       # 上传构建产物
       - uses: actions/upload-artifact@v4

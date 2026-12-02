@@ -67,6 +67,11 @@ test-requires = ["pytest"]
 # 跳过 32 位和旧版本 Python
 skip = ["*-win32", "*-manylinux_i686", "pp*", "cp36-*", "cp37-*"]
 
+[[tool.cibuildwheel.overrides]]
+select = "*-macosx_x86_64"
+# Abseil 的 C++ 对齐分配函数从 macOS 10.13 起可用。
+environment = { CMAKE_GENERATOR = "Ninja", MACOSX_DEPLOYMENT_TARGET = "10.13" }
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
